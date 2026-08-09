@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Eye } from "lucide-react";
+import { ExternalLink, Award } from "lucide-react";
 
 export default function Certifications() {
   const certifications = [
@@ -20,62 +20,72 @@ export default function Certifications() {
   ];
 
   return (
-    <section
-      id="certifications"
-      className="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/50"
-    >
+    <section id="certifications" className="py-20 md:py-32 bg-slate-50 dark:bg-slate-900/50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-900 dark:text-white mb-10 md:mb-16">
-          My <span className="text-blue-400">Certifications</span>
-        </h2>
+        {/* Section Header */}
+        <div className="text-center mb-16 md:mb-24">
+          <h2 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
+            My <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Certifications</span>
+          </h2>
+          <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 font-medium tracking-wide max-w-2xl mx-auto">
+            Certifications that reflect my continuous learning and technical growth.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
           {certifications.map((cert, idx) => (
-            <a
+            <div
               key={idx}
-              href={cert.link || "#"}
-              target={cert.link ? "_blank" : undefined}
-              rel={cert.link ? "noopener noreferrer" : undefined}
-              className={`relative p-[2px] rounded-3xl group shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-[380px] md:h-[440px] flex flex-col ${!cert.link ? "pointer-events-none" : ""}`}
+              className="group relative bg-white/80 dark:bg-slate-900/60 rounded-[2rem] p-3 md:p-4 shadow-[0_4px_24px_rgba(59,130,246,0.05)] border border-slate-200/60 dark:border-slate-800/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(99,102,241,0.15)] hover:border-indigo-300/50 dark:hover:border-indigo-500/40 flex flex-col h-full"
             >
-              {/* Premium Animated Gradient Border */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-400 to-purple-500 opacity-40 group-hover:opacity-100 transition-opacity duration-300 animate-pulse"></div>
-              
-              {/* Card Content */}
-              <div className="relative flex-1 bg-white dark:bg-slate-800 rounded-[22px] overflow-hidden flex flex-col w-full h-full z-10">
-                {/* 60% Thumbnail Image */}
-                <div className="relative w-full h-[55%] md:h-[60%] shrink-0">
-                  <Image
-                    src={cert.image}
-                    alt={cert.name}
-                    fill
-                    className="object-cover"
-                    unoptimized
-                  />
+              {/* Image Container */}
+              <div className="relative w-full aspect-[4/3] rounded-[1.5rem] overflow-hidden bg-slate-100 dark:bg-slate-950 mb-6">
+                <Image
+                  src={cert.image}
+                  alt={cert.name}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  unoptimized
+                />
+                <div className="absolute inset-0 ring-1 ring-inset ring-black/5 dark:ring-white/10 rounded-[1.5rem] pointer-events-none"></div>
+              </div>
+
+              {/* Content Container */}
+              <div className="flex flex-col flex-1 px-3 md:px-5 pb-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Award size={16} className="text-blue-500 dark:text-blue-400" />
+                  <span className="text-[11px] md:text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    Certification
+                  </span>
                 </div>
+
+                <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  {cert.name}
+                </h3>
                 
-                {/* Information Section */}
-                <div className="p-5 md:p-6 flex flex-col items-center justify-center flex-1 text-center bg-white dark:bg-slate-800">
-                  <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-1.5 md:mb-2">
-                    {cert.name}
-                  </h3>
-                  <p className="text-slate-700 dark:text-slate-300 font-medium text-xs md:text-sm mb-1">
+                <div className="flex flex-col gap-1 mb-8">
+                  <p className="text-sm md:text-base font-semibold text-slate-700 dark:text-slate-300">
                     {cert.organization}
                   </p>
-                  <p className="text-slate-500 dark:text-slate-400 text-[10px] md:text-xs mb-3 md:mb-4">
-                    {cert.date}
+                  <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400">
+                    Issued {cert.date}
                   </p>
-
-                  {/* View Certificate Button */}
-                  {cert.link && (
-                    <div className="flex items-center justify-center gap-1.5 md:gap-2 w-full py-2 md:py-2.5 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 rounded-xl font-semibold text-xs md:text-sm transition-colors mt-auto">
-                      <Eye size={16} className="w-4 h-4 md:w-5 md:h-5" />
-                      View Certificate
-                    </div>
-                  )}
                 </div>
+
+                {/* View Button */}
+                {cert.link && (
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto flex items-center justify-center gap-2 w-full py-3.5 md:py-4 bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 text-white rounded-xl font-semibold text-sm transition-all duration-300 shadow-[0_4px_14px_rgba(59,130,246,0.3)] hover:shadow-[0_6px_20px_rgba(99,102,241,0.4)] hover:-translate-y-[2px] active:scale-[0.98]"
+                  >
+                    View Certificate
+                    <ExternalLink size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                )}
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </div>

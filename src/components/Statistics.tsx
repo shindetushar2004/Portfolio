@@ -41,8 +41,11 @@ export default function Statistics() {
           {stats.map((stat, idx) => (
             <div
               key={idx}
-              className="flex flex-col items-center justify-center p-6 md:p-8 bg-slate-50 dark:bg-slate-900/50 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center"
+              className="flex flex-col items-center justify-center p-6 md:p-8 bg-white/80 dark:bg-slate-900/60 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(59,130,246,0.05)] hover:shadow-[0_12px_40px_rgba(99,102,241,0.15)] hover:border-indigo-300/50 dark:hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 text-center relative overflow-hidden group"
             >
+              {/* Subtle top gradient accent */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 opacity-80 group-hover:opacity-100 transition-opacity"></div>
+
               {stat.icon}
               <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-1 md:mb-2">
                 {stat.value}

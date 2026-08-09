@@ -84,14 +84,14 @@ export default function Education() {
                 <div
                   className="
                     flex-1 relative overflow-hidden rounded-3xl p-5 md:p-7
-                    bg-gradient-to-br from-white/97 to-blue-50/80
-                    dark:from-slate-800/95 dark:to-slate-900/90
-                    border border-slate-200/70 dark:border-slate-700/50
-                    shadow-[0_4px_24px_rgba(59,130,246,0.07)]
+                    bg-white/80 dark:bg-slate-900/60
+                    border border-slate-200/60 dark:border-slate-800/60
+                    shadow-[0_4px_24px_rgba(59,130,246,0.05)]
                     transition-all duration-300
                     hover:-translate-y-1
-                    hover:shadow-[0_10px_40px_rgba(59,130,246,0.18),0_0_0_1px_rgba(147,197,253,0.3)]
-                    hover:border-blue-200/60 dark:hover:border-blue-500/30
+                    hover:shadow-[0_12px_40px_rgba(99,102,241,0.15)]
+                    hover:border-indigo-300/50 dark:hover:border-indigo-500/40
+                    group
                   "
                 >
                   {/* Gradient left border */}
@@ -144,7 +144,7 @@ export default function Education() {
                     {edu.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 md:px-3 py-1 rounded-full text-[10px] md:text-xs font-medium text-blue-500 dark:text-blue-300 border border-blue-200/50 dark:border-blue-500/25 bg-blue-50/70 dark:bg-blue-900/20 transition-colors duration-200 hover:bg-blue-100/80 dark:hover:bg-blue-900/40"
+                        className="px-2.5 md:px-3 py-1 rounded-full text-[10px] md:text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-900/20 border border-indigo-200/50 dark:border-indigo-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-50/90 dark:hover:bg-indigo-900/40 cursor-default"
                       >
                         {tag}
                       </span>

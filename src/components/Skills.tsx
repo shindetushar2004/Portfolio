@@ -47,7 +47,7 @@ export default function Skills() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -59,8 +59,11 @@ export default function Skills() {
     {
       title: "Frontend Development",
       count: 5,
-      icon: <Globe className="text-blue-400" size={30} />,
-      accentColor: "from-blue-500 to-indigo-500",
+      icon: <Globe size={24} className="text-white" />,
+      accent: "from-blue-500 to-cyan-400",
+      bgAccent: "bg-blue-500/5",
+      borderAccent: "group-hover:border-blue-400/50",
+      glowAccent: "group-hover:shadow-[0_8px_30px_rgba(59,130,246,0.12)]",
       skills: [
         { name: "HTML", icon: <SiHtml5 className="text-[#E34F26]" /> },
         { name: "CSS", icon: <SiCss className="text-[#1572B6]" /> },
@@ -72,11 +75,14 @@ export default function Skills() {
     {
       title: "Backend Development",
       count: 6,
-      icon: <Server className="text-indigo-400" size={30} />,
-      accentColor: "from-indigo-500 to-purple-500",
+      icon: <Server size={24} className="text-white" />,
+      accent: "from-indigo-500 to-blue-500",
+      bgAccent: "bg-indigo-500/5",
+      borderAccent: "group-hover:border-indigo-400/50",
+      glowAccent: "group-hover:shadow-[0_8px_30px_rgba(99,102,241,0.12)]",
       skills: [
         { name: "Node.js", icon: <SiNodedotjs className="text-[#339939]" /> },
-        { name: "Express.js", icon: <SiExpress className="text-slate-900 dark:text-white" /> },
+        { name: "Express.js", icon: <SiExpress className="text-slate-700 dark:text-slate-200" /> },
         { name: "PostgreSQL", icon: <SiPostgresql className="text-[#4169E1]" /> },
         { name: "MongoDB", icon: <SiMongodb className="text-[#47A248]" /> },
         { name: "AWS", icon: <FaAws className="text-[#FF9900]" /> },
@@ -85,8 +91,11 @@ export default function Skills() {
     {
       title: "Languages",
       count: 3,
-      icon: <Terminal className="text-green-400" size={30} />,
-      accentColor: "from-green-500 to-teal-500",
+      icon: <Terminal size={24} className="text-white" />,
+      accent: "from-purple-500 to-indigo-500",
+      bgAccent: "bg-purple-500/5",
+      borderAccent: "group-hover:border-purple-400/50",
+      glowAccent: "group-hover:shadow-[0_8px_30px_rgba(168,85,247,0.12)]",
       skills: [
         { name: "Python", icon: <SiPython className="text-[#3776AB]" /> },
         { name: "JavaScript", icon: <SiJavascript className="text-[#F7DF1E]" /> },
@@ -96,131 +105,119 @@ export default function Skills() {
     {
       title: "Tools & Others",
       count: 5,
-      icon: <Code2 className="text-pink-400" size={30} />,
-      accentColor: "from-pink-500 to-rose-500",
+      icon: <Code2 size={24} className="text-white" />,
+      accent: "from-blue-600 to-indigo-600",
+      bgAccent: "bg-blue-600/5",
+      borderAccent: "group-hover:border-blue-500/50",
+      glowAccent: "group-hover:shadow-[0_8px_30px_rgba(37,99,235,0.12)]",
       skills: [
         { name: "Git & GitHub", icon: <SiGit className="text-[#F05032]" /> },
         { name: "Docker", icon: <SiDocker className="text-[#2496ED]" /> },
         { name: "VS Code", icon: <SiVscodium className="text-[#007ACC]" /> },
-        { name: "Vercel", icon: <SiVercel className="text-slate-900 dark:text-white" /> },
+        { name: "Vercel", icon: <SiVercel className="text-slate-700 dark:text-slate-200" /> },
         { name: "Netlify", icon: <SiNetlify className="text-[#00C7B7]" /> },
       ],
     },
   ];
 
   return (
-    <section id="skills" className="py-16 md:py-24" ref={sectionRef}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-900 dark:text-white mb-3">
-          My <span className="text-blue-400">Skills</span>
-        </h2>
+    <section id="skills" className="relative py-20 md:py-32 overflow-hidden bg-transparent" ref={sectionRef}>
+      {/* Background Decorators */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-5xl pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px]" />
+      </div>
 
-        {/* Subtitle */}
-        <p className="text-center text-sm md:text-base text-slate-500 dark:text-slate-400 mb-6 max-w-xl mx-auto leading-relaxed px-2">
-          Technologies and tools I use to build modern, scalable, and high-performance web applications.
-        </p>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        
+        {/* Section Header */}
+        <div className={`flex flex-col items-center text-center mb-16 md:mb-20 transition-all duration-1000 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight relative inline-block">
+            My <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Skills</span>
+            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full opacity-70" />
+          </h2>
 
-        {/* Animated counter */}
-        <div className="flex justify-center mb-10 md:mb-14">
-          <span
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-blue-500 dark:text-blue-300 border border-blue-200/60 dark:border-blue-500/30 bg-blue-50/90 dark:bg-blue-900/30"
-          >
-            <span
-              className="w-2 h-2 rounded-full animate-pulse"
-              style={{ background: "linear-gradient(135deg,#3b82f6,#8b5cf6)" }}
-            />
-            {techCount}+ Technologies
-          </span>
+          <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
+            Technologies and tools I use to build modern, scalable, and high-performance web applications.
+          </p>
+
+          {/* Premium Tech Count Badge */}
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border border-indigo-200/50 dark:border-indigo-500/30 shadow-[0_4px_14px_rgba(59,130,246,0.08)]">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-br from-blue-500 to-indigo-600"></span>
+            </span>
+            <span className="text-sm font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-700 dark:from-blue-400 dark:to-indigo-400">
+              {techCount}+ Technologies
+            </span>
+          </div>
         </div>
 
-        {/* Category grid */}
+        {/* Category Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {skillCategories.map((category, idx) => (
             <div
               key={idx}
-              className="
-                relative overflow-hidden rounded-3xl p-5 sm:p-8
-                bg-gradient-to-br from-white/97 to-blue-50/80
-                dark:from-slate-800/95 dark:to-slate-900/90
-                border border-slate-200/70 dark:border-slate-700/50
-                shadow-[0_4px_24px_rgba(59,130,246,0.07)]
-                transition-all duration-300
-                hover:-translate-y-1
-                hover:shadow-[0_10px_40px_rgba(59,130,246,0.17),0_0_0_1px_rgba(147,197,253,0.3)]
-                hover:border-blue-200/60 dark:hover:border-blue-500/30
-                group
-              "
+              className={`
+                group relative flex flex-col p-6 sm:p-8
+                bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl
+                border border-slate-200/80 dark:border-slate-800/80
+                rounded-3xl shadow-[0_4px_24px_rgba(59,130,246,0.04)]
+                transition-all duration-500 ease-out
+                hover:-translate-y-1.5 ${category.borderAccent} ${category.glowAccent}
+                ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}
+              `}
+              style={{ transitionDelay: `${idx * 150}ms` }}
             >
-              {/* Blurred decoration blob top-right */}
-              <div
-                className="absolute -top-6 -right-6 w-28 h-28 rounded-full opacity-[0.07] blur-2xl pointer-events-none"
-                style={{
-                  background: "linear-gradient(135deg,#3b82f6,#8b5cf6)",
-                }}
-              />
+              {/* Subtle category tint overlay */}
+              <div className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${category.bgAccent} pointer-events-none`} />
 
-              {/* Top row: icon + title + count badge */}
-              <div className="flex items-start justify-between mb-3 relative z-10">
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div
-                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.12))",
-                      border: "1.5px solid rgba(99,102,241,0.22)",
-                    }}
-                  >
+              {/* Category Header */}
+              <div className="flex items-center justify-between mb-8 relative z-10">
+                <div className="flex items-center gap-4">
+                  {/* Icon Container */}
+                  <div className={`flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br ${category.accent} shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
                     {category.icon}
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                     {category.title}
                   </h3>
                 </div>
-
-                {/* Skill count badge */}
-                <span
-                  className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold text-blue-500 dark:text-blue-300 border border-blue-200/60 dark:border-blue-500/30 bg-blue-50/90 dark:bg-blue-900/30 shrink-0 ml-2"
-                >
-                  {category.count} Skills
-                </span>
+                
+                {/* Count Pill */}
+                <div className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
+                  <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                    {category.count} Skills
+                  </span>
+                </div>
               </div>
 
-              {/* Gradient divider */}
-              <div
-                className="h-px w-full mb-4 sm:mb-6 rounded-full relative z-10"
-                style={{
-                  background:
-                    "linear-gradient(to right, #3b82f6, #8b5cf6, transparent)",
-                  opacity: 0.45,
-                }}
-              />
-
-              {/* Skills grid — 2 cols on very small, 3 cols on sm+ */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 relative z-10">
+              {/* Technology Pills Wrapper */}
+              <div className="flex flex-wrap gap-2.5 relative z-10 mt-auto">
                 {category.skills.map((skill, i) => (
-                  <span
+                  <div
                     key={i}
                     className="
-                      flex flex-row items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-3 sm:py-3.5
-                      rounded-xl text-xs font-medium
-                      text-slate-700 dark:text-slate-300
-                      bg-white/80 dark:bg-slate-900/60
-                      border border-slate-200/70 dark:border-slate-700/50
-                      shadow-[0_2px_8px_rgba(0,0,0,0.04)]
-                      transition-all duration-250
-                      hover:-translate-y-0.5
-                      hover:shadow-[0_4px_16px_rgba(59,130,246,0.15)]
-                      hover:border-blue-300/50 dark:hover:border-blue-500/40
-                      hover:bg-blue-50/60 dark:hover:bg-blue-900/20
+                      flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5
+                      rounded-xl text-sm font-semibold
+                      text-slate-700 dark:text-slate-200
+                      bg-slate-50 dark:bg-slate-800/50
+                      border border-slate-200/80 dark:border-slate-700/80
+                      transition-all duration-200 ease-in-out
+                      hover:-translate-y-[2px]
+                      hover:bg-blue-50 dark:hover:bg-indigo-900/30
+                      hover:border-blue-300 dark:hover:border-indigo-500/50
+                      hover:text-blue-700 dark:hover:text-indigo-300
+                      hover:shadow-[0_4px_12px_rgba(59,130,246,0.1)]
                       cursor-default
+                      group/pill
                     "
                   >
-                    <span className="text-base shrink-0">{skill.icon}</span>
-                    <span className="leading-tight text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
-                      {skill.name}
+                    <span className="text-base sm:text-lg shrink-0 transition-transform duration-200 group-hover/pill:scale-110">
+                      {skill.icon}
                     </span>
-                  </span>
+                    <span>{skill.name}</span>
+                  </div>
                 ))}
               </div>
             </div>

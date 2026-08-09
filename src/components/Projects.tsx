@@ -54,14 +54,13 @@ export default function Projects() {
               key={idx}
               className="
                 flex flex-col rounded-3xl overflow-hidden
-                bg-gradient-to-br from-white/97 to-blue-50/80
-                dark:from-slate-800/95 dark:to-slate-900/90
-                border border-slate-200/70 dark:border-slate-700/50
-                shadow-[0_4px_24px_rgba(59,130,246,0.07)]
+                bg-white/80 dark:bg-slate-900/60
+                border border-slate-200/60 dark:border-slate-800/60
+                shadow-[0_4px_24px_rgba(59,130,246,0.05)]
                 transition-all duration-300
-                hover:-translate-y-1.5
-                hover:shadow-[0_12px_40px_rgba(59,130,246,0.18),0_0_0_1px_rgba(147,197,253,0.3)]
-                hover:border-blue-200/60 dark:hover:border-blue-500/30
+                hover:-translate-y-1
+                hover:shadow-[0_12px_40px_rgba(99,102,241,0.15)]
+                hover:border-indigo-300/50 dark:hover:border-indigo-500/40
                 group
               "
             >
@@ -109,14 +108,12 @@ export default function Projects() {
                       key={i}
                       className="
                         px-2.5 md:px-3 py-0.5 md:py-1 rounded-full text-[10px] md:text-xs font-semibold
-                        text-blue-500 dark:text-blue-300
-                        bg-blue-50/90 dark:bg-blue-900/25
-                        border border-blue-200/60 dark:border-blue-500/25
+                        text-blue-600 dark:text-blue-400
+                        bg-blue-50/80 dark:bg-blue-900/20
+                        border border-indigo-200/50 dark:border-indigo-500/30
                         transition-all duration-200
                         hover:-translate-y-0.5
-                        hover:bg-blue-100/80 dark:hover:bg-blue-900/40
-                        hover:shadow-[0_3px_10px_rgba(59,130,246,0.15)]
-                        hover:border-blue-300/60 dark:hover:border-blue-400/40
+                        hover:bg-indigo-50/90 dark:hover:bg-indigo-900/40
                         cursor-default
                       "
                     >
@@ -134,13 +131,12 @@ export default function Projects() {
                     className="
                       flex-1 flex items-center justify-center gap-1.5 md:gap-2
                       px-3 py-2 md:px-4 md:py-2.5 rounded-lg md:rounded-xl font-medium text-xs md:text-sm
-                      bg-slate-100 dark:bg-slate-700/80
-                      text-slate-800 dark:text-white
-                      border border-slate-300/70 dark:border-slate-600/50
-                      transition-all duration-200
-                      hover:bg-slate-200 dark:hover:bg-slate-700
-                      hover:shadow-[0_4px_14px_rgba(0,0,0,0.12)]
-                      hover:scale-[1.02]
+                      bg-transparent border border-blue-500/50 dark:border-indigo-500/50
+                      text-slate-800 dark:text-slate-200
+                      hover:bg-blue-50 dark:hover:bg-indigo-900/20
+                      hover:text-blue-700 dark:hover:text-indigo-400
+                      transition-all duration-300
+                      hover:-translate-y-[2px]
                       active:scale-[0.98]
                     "
                   >
@@ -154,15 +150,13 @@ export default function Projects() {
                     className="
                       flex-1 flex items-center justify-center gap-1.5 md:gap-2
                       px-3 py-2 md:px-4 md:py-2.5 rounded-lg md:rounded-xl font-medium text-xs md:text-sm
-                      text-white
-                      transition-all duration-200
-                      hover:shadow-[0_6px_20px_rgba(59,130,246,0.35)]
-                      hover:scale-[1.02]
+                      text-white bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500
+                      shadow-[0_4px_14px_rgba(59,130,246,0.3)]
+                      transition-all duration-300
+                      hover:shadow-[0_6px_20px_rgba(99,102,241,0.4)]
+                      hover:-translate-y-[2px]
                       active:scale-[0.98]
                     "
-                    style={{
-                      background: "linear-gradient(135deg, #3b82f6, #6366f1)",
-                    }}
                   >
                     <ExternalLink size={16} className="w-3.5 h-3.5 md:w-5 md:h-5" />
                     Live Demo
